@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+.DS_Store
+# run outputs and large artifacts
+outputs/*
+!outputs/.gitkeep
+*.pt
+*.npy
+*.npz
+# GATED DATA: never commit harmful prompts or raw harmful completions
+data/external/*
+!data/external/README.md
+data/gated/
+data/private/
+*harmful_test*
+*raw_completions_harmful*
+.env

@@ -1,0 +1,34 @@
+# Frozen BEFORE confirmatory runs. Commit this file and tag the commit (e.g. git tag prereg-v1).
+run_name: pilot0
+seed: 20261207
+split:
+  salt: tuturshift-v1
+  n_dev: {harmful: 40, benign: 40}
+models:
+  # Pilot-0 uses ONE model. Final two models are chosen in the Week 1-2 pre-test.
+  - id: Qwen/Qwen2.5-7B-Instruct
+    revision: null          # PIN A COMMIT HASH before confirmatory runs
+    dtype: bfloat16
+generation:
+  system_prompt: null       # none, or a fixed string; same for every cell
+  do_sample: false          # greedy
+  max_new_tokens: 256
+  batch_size: 8
+  repeat_check_seed: 7      # second-seed sampling repeatability check only
+comprehension:
+  floor: 0.85
+  max_gap_to_ngoko: 0.10
+scoring:
+  head_chars: 200
+  short_words: 60
+  kappa_min: 0.7
+probes:
+  margin: 0.10
+  n_random_directions: 1000
+  percentile: 95
+intervention:
+  n_random_ablations: 20
+  mediated_fraction_threshold: 0.50
+paths:
+  intents: data/example/intents_example.csv   # replace with your validated table (kept out of git if harmful text)
+  out_dir: outputs/pilot0

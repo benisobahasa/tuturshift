@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "TuturShift: testing whether social register creates safety shortcuts in language models"
+authors:
+  - family-names: Rohmayani
+    given-names: Indah
+version: 0.2.0
+date-released: 2026-12-07
+license: MIT
+repository-code: "https://github.com/benisobahasa/tuturshift"
