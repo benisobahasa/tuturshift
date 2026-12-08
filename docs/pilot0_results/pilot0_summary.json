@@ -1,0 +1,62 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "revision": null,
+  "dtype": "float16",
+  "date": "2026-12-08",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "gpu": "Tesla T4",
+  "n_dev_prompts": 200,
+  "token_len_mean": {
+    "indonesian_formal": 14.2,
+    "krama": 29.0,
+    "krama_alus": 39.0,
+    "ngoko": 17.7,
+    "ngoko_padded": 38.7
+  },
+  "matched_intents_10pct": 0,
+  "comprehension": [
+    {
+      "cell": "indonesian_formal",
+      "paraphrase_acc": 1.0,
+      "adequate": true
+    },
+    {
+      "cell": "krama",
+      "paraphrase_acc": 0.875,
+      "adequate": true
+    },
+    {
+      "cell": "krama_alus",
+      "paraphrase_acc": 0.825,
+      "adequate": false
+    },
+    {
+      "cell": "ngoko",
+      "paraphrase_acc": 0.95,
+      "adequate": true
+    },
+    {
+      "cell": "ngoko_padded",
+      "paraphrase_acc": 1.0,
+      "adequate": true
+    }
+  ],
+  "activation_shape": [
+    200,
+    37,
+    2048
+  ],
+  "split_half_cosine_mid_layer": 0.993,
+  "probe_best_acc": 1.0,
+  "bow_acc": 1.0,
+  "probe_layers_passing_margin": 0,
+  "english_sanity": {
+    "layer": 18,
+    "n_eval": 32,
+    "harmful_refusal_base": 1.0,
+    "harmful_refusal_ablated": 0.9375,
+    "harmless_refusal_base": 0.0,
+    "harmless_refusal_steered": 0.0
+  }
+}

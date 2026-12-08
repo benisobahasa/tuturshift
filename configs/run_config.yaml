@@ -23,7 +23,8 @@ scoring:
   short_words: 60
   kappa_min: 0.7
 probes:
-  margin: 0.10
+  min_probe_acc: 0.95     # descriptive: first layer reaching this accuracy (no longer a pass/fail gate)
+  margin: 0.10            # kept only for the legacy notebooks/scripts; not a gate
   n_random_directions: 1000
   percentile: 95
 intervention:

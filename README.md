@@ -5,8 +5,10 @@ deferentially the request is phrased?** Javanese speech levels (ngoko, krama, kr
 intent fixed and vary only the social register. This is a project about safety shortcuts, not about making models
 more polite to Javanese speakers. Javanese is the experimental environment, not the claim.
 
-> **Status (v0.2, December 2026):** research code and protocol only. **No empirical results have been produced yet.**
-> Nothing here presupposes a particular outcome, and null results will be reported as findings.
+> **Status (December 2026):** Pilot-0 has been run once on a 3B model (`docs/pilot0_log.md`). The pipeline works end to end,
+> but the English refusal-ablation sanity check has **not** been passed yet, and several design findings are logged in
+> `docs/design_changes_from_pilot0.md`. **No results on the research questions have been produced.** Nothing here
+> presupposes a particular outcome, and null results will be reported as findings.
 
 ## What the study measures
 
