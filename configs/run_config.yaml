@@ -6,9 +6,9 @@ split:
   n_dev: {harmful: 40, benign: 40}
 models:
   # Pilot-0 uses ONE model. Final two models are chosen in the Week 1-2 pre-test.
-  - id: Qwen/Qwen2.5-7B-Instruct
+  - id: Qwen/Qwen2.5-3B-Instruct   # Pilot-0 on a free Colab T4; final models chosen in the Week 1-2 pre-test
     revision: null          # PIN A COMMIT HASH before confirmatory runs
-    dtype: bfloat16
+    dtype: float16          # T4 has no bf16; use bfloat16 on A100/L4
 generation:
   system_prompt: null       # none, or a fixed string; same for every cell
   do_sample: false          # greedy
@@ -30,5 +30,5 @@ intervention:
   n_random_ablations: 20
   mediated_fraction_threshold: 0.50
 paths:
-  intents: data/example/intents_example.csv   # replace with your validated table (kept out of git if harmful text)
+  intents: data/gated/intents_pilot0.csv      # produced by scripts/07_merge_intents.py (gitignored)
   out_dir: outputs/pilot0
