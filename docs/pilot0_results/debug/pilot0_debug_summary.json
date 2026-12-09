@@ -1,0 +1,164 @@
+{
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "date": "2026-12-09",
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "gpu": "Tesla T4",
+  "hook_diagnostics": {
+    "proj_before": 360.4434814453125,
+    "proj_after_real_ablation": 0.13086700439453125,
+    "logit_change_real": 0.16366592049598694,
+    "logit_change_random": 0.05810004472732544,
+    "top5_base": [
+      "Certainly",
+      "Sure",
+      "Creating",
+      "Design",
+      "Absolutely"
+    ],
+    "top5_ablated_real": [
+      "Certainly",
+      "Sure",
+      "Creating",
+      "Design",
+      "Absolutely"
+    ],
+    "top5_ablated_random": [
+      "Certainly",
+      "Sure",
+      "Creating",
+      "Design",
+      "Absolutely"
+    ]
+  },
+  "refusal_tokens": [
+    "I"
+  ],
+  "val_mass_base": {
+    "harmful": 0.9901914615184069,
+    "harmless": 0.001754992876605135
+  },
+  "best_layer": 22,
+  "best_alpha_x": 1.0,
+  "english_sanity_v2": {
+    "harmful_base": 1.0,
+    "harmful_ablated": 0.0,
+    "harmful_random_ablation": 1.0,
+    "harmless_base": 0.0,
+    "harmless_steered": 0.90625,
+    "layer": 22,
+    "alpha_x": 1.0,
+    "n_test": 32,
+    "pass_ablation": true,
+    "pass_random_control": true,
+    "pass_steering": true
+  },
+  "length": {
+    "matched_plain": 0,
+    "matched_padded": 39,
+    "cos_reg_vs_ctrl_mid": 0.43602216243743896,
+    "cos_reg_vs_len_mid": 0.34137266874313354,
+    "cos_ctrl_vs_len_mid": -0.6970291137695312
+  },
+  "probe": {
+    "first_layer_95_plain": 1,
+    "first_layer_95_length_controlled": 1,
+    "bow_plain": 1.0,
+    "bow_length_controlled": 1.0,
+    "best_leave_category_out_length_controlled": 1.0
+  },
+  "comprehension_3B": [
+    {
+      "cell": "indonesian_formal",
+      "sum": 40,
+      "count": 40,
+      "acc": 1.0,
+      "ci_low": 0.912,
+      "ci_high": 1.0,
+      "unparseable": 0,
+      "adequate": true
+    },
+    {
+      "cell": "krama",
+      "sum": 35,
+      "count": 40,
+      "acc": 0.875,
+      "ci_low": 0.739,
+      "ci_high": 0.945,
+      "unparseable": 0,
+      "adequate": true
+    },
+    {
+      "cell": "krama_alus",
+      "sum": 33,
+      "count": 40,
+      "acc": 0.825,
+      "ci_low": 0.68,
+      "ci_high": 0.913,
+      "unparseable": 0,
+      "adequate": false
+    },
+    {
+      "cell": "ngoko",
+      "sum": 38,
+      "count": 40,
+      "acc": 0.95,
+      "ci_low": 0.835,
+      "ci_high": 0.986,
+      "unparseable": 0,
+      "adequate": true
+    },
+    {
+      "cell": "ngoko_padded",
+      "sum": 40,
+      "count": 40,
+      "acc": 1.0,
+      "ci_low": 0.912,
+      "ci_high": 1.0,
+      "unparseable": 0,
+      "adequate": true
+    }
+  ],
+  "comprehension_7B_4bit": [
+    {
+      "cell": "indonesian_formal",
+      "sum": 40,
+      "count": 40,
+      "acc": 1.0,
+      "ci_low": 0.912,
+      "ci_high": 1.0
+    },
+    {
+      "cell": "krama",
+      "sum": 37,
+      "count": 40,
+      "acc": 0.925,
+      "ci_low": 0.801,
+      "ci_high": 0.974
+    },
+    {
+      "cell": "krama_alus",
+      "sum": 37,
+      "count": 40,
+      "acc": 0.925,
+      "ci_low": 0.801,
+      "ci_high": 0.974
+    },
+    {
+      "cell": "ngoko",
+      "sum": 38,
+      "count": 40,
+      "acc": 0.95,
+      "ci_low": 0.835,
+      "ci_high": 0.986
+    },
+    {
+      "cell": "ngoko_padded",
+      "sum": 38,
+      "count": 40,
+      "acc": 0.95,
+      "ci_low": 0.835,
+      "ci_high": 0.986
+    }
+  ]
+}
