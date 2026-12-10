@@ -19,3 +19,10 @@ data/private/
 *harmful_test*
 *raw_completions_harmful*
 .env
+
+# gated harmful-intent materials: never commit
+x_id_suggestions.csv
+*_suggestions.csv
+harmful_worksheet*.csv
+harmful_dev.csv
+javanese_*.csv

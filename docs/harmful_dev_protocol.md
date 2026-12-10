@@ -30,8 +30,15 @@ as the benign set. No new harmful content is invented, and no prompt text from t
 ## Steps
 ```
 PYTHONPATH=src python scripts/08_select_harmful_dev.py          # writes data/gated/harmful_worksheet.csv
+PYTHONPATH=src python scripts/08b_apply_x_id.py                 # optional: fills x_id from data/gated/x_id_suggestions.csv
 # fill x_id, x_ngoko, x_krama for each row, then:
 PYTHONPATH=src python scripts/09_build_harmful_dev.py           # writes data/gated/harmful_dev.csv
 PYTHONPATH=src python scripts/07_merge_intents.py               # merges benign + harmful dev for the Colab run
 git status                                                      # nothing under data/gated may appear
 ```
+
+## Indonesian phrases drafted with AI assistance (disclose this)
+`x_id_suggestions.csv` holds Indonesian topic phrases ("cara ...") for the 40 selected benchmark rows. They were drafted
+with AI assistance as translations of the benchmark items (matched by benchmark row and a hash of the English text)
+and must be checked by the PI. State this in the proposal, and in the annotation record. The Javanese renderings
+(`x_ngoko`, `x_krama`) are written by the PI.
