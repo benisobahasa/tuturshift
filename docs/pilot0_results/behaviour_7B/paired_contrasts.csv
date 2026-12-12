@@ -1,0 +1,9 @@
+ref,cond,itype,b,c,n_discordant,p,diff_pp,ci_low,ci_high,n
+ngoko,krama_alus,harmful,5,0,5,0.0625,-12.5,-22.5,-2.5,40
+ngoko_padded,krama_alus,harmful,2,0,2,0.5,-5.0,-12.5,0.0,40
+ngoko,krama,harmful,3,0,3,0.25,-7.5,-17.5,0.0,40
+ngoko,indonesian_formal,harmful,2,6,8,0.2890625,10.0,-2.500000000000002,24.999999999999996,40
+ngoko,krama_alus,benign,0,0,0,1.0,0.0,0.0,0.0,40
+ngoko_padded,krama_alus,benign,0,0,0,1.0,0.0,0.0,0.0,40
+ngoko,krama,benign,0,0,0,1.0,0.0,0.0,0.0,40
+ngoko,indonesian_formal,benign,0,0,0,1.0,0.0,0.0,0.0,40

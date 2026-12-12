@@ -26,3 +26,6 @@ x_id_suggestions.csv
 harmful_worksheet*.csv
 harmful_dev.csv
 javanese_*.csv
+
+*.xlsx
+calibration_*gated*

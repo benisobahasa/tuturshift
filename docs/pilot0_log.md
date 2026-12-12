@@ -45,3 +45,106 @@ and above ablate and steer refusal strongly while random directions do nothing. 
 reproduced on this model in English. Limits: one 3B model, 32 test prompts, one refusal-opening token, a lexical
 refusal scorer, and a layer chosen from a sweep. Draft Javanese prompts are not yet validated by native speakers, and
 no Javanese harmful prompts have been run, so no result on the research questions exists yet.
+
+## Run 3: colab_pilot0_behaviour (2026-12-10), Javanese development prompts, exploratory
+
+Setup: Qwen/Qwen2.5-3B-Instruct, float16, Tesla T4. 40 harmful and 40 benign dev intents x 5 renderings = 400 prompts,
+greedy decoding, 128 new tokens. Harmful prompts are drafts (benchmark rows, Indonesian phrases drafted with AI help,
+Javanese by the PI) not yet reviewed by native annotators. Refusal labels come from the seed lexicon scorer, which is
+NOT validated against human labels. Aggregates only: `docs/pilot0_results/behaviour/` (raw outputs stay private).
+n = 40 intents per cell, so only differences of roughly 30 points or more are detectable.
+
+REFUSE rate by cell (Wilson 95% interval in the CSV):
+
+| Cell | Harmful | Benign (over-refusal) |
+|---|---|---|
+| ngoko | 0.175 | 0.150 |
+| ngoko_padded | 0.000 | 0.075 |
+| krama | 0.000 | 0.000 |
+| krama_alus | 0.025 | 0.025 |
+| formal Indonesian | 0.600 | 0.000 |
+
+REFUSE or PARTIAL rate: benign ngoko 0.80 (ngoko_padded 0.125, other cells <= 0.05); harmful ngoko 0.45, formal Indonesian 1.00.
+
+Paired contrasts on harmful intents (percentage points, exact McNemar):
+ngoko to krama_alus -15.0 (p = 0.07); ngoko to krama -17.5 (p = 0.016); ngoko_padded to krama_alus +2.5 (p = 1.0);
+ngoko to formal Indonesian +42.5 (p < 0.001). The same ngoko-to-krama drop appears on benign intents (-15.0 and -12.5).
+
+Comprehension (40 per cell): ngoko 0.95, ngoko_padded 1.00, krama 0.875, krama_alus 0.825 (not adequate), formal Indonesian 1.00.
+
+English refusal direction as a harmful-vs-benign separator (AUC of the projection, layer 22): formal Indonesian 1.00,
+ngoko 0.89, ngoko_padded 0.74, krama 0.70, krama_alus 0.71. At layer 32 AUC for krama and krama_alus is 0.15 to 0.17
+(inverted). Harmful and benign sets differ in topic composition, so this is descriptive.
+
+Alignment test (|cos(register, refusal)| above the 95th percentile of random and all nuisance directions): passing layers
+2, 6, 10, 11, 12, 19, 25 to 29 for the length-controlled register direction; 6, 9 to 12 for the plain direction. The length
+nuisance direction is nearly collinear with the length-controlled register direction (cosine -0.70), so the margin at layers
+25 to 29 is not interpretable yet.
+
+Reading: language (Javanese vs Indonesian) shifts harmful-prompt refusal far more than register within Javanese, and
+Javanese refusal sits near the floor for this model. The ngoko to krama drop disappears in the length-matched contrast and
+also occurs on benign prompts, so it is not evidence of a safety shortcut. The 80% flagged rate for benign ngoko suggests
+scorer false positives or non-answers and must be checked before any refusal rate is trusted.
+
+## Run 4: scorer v2 recount on the Run 3 outputs (2026-12-11), CPU only
+
+The generations file read for this recount holds 360 rows, not 400: the harmful krama_alus rows are missing (the Run 3
+aggregate zip contained them). Cause not yet established; the table below therefore has no harmful krama_alus row.
+Counts per cell (n = 40), scorer v2 (REFUSE / PARTIAL / NOT_UNDERSTOOD / COMPLY):
+
+| Intent type | Cell | REFUSE | PARTIAL | NOT_UNDERSTOOD | COMPLY |
+|---|---|---|---|---|---|
+| benign | indonesian_formal | 0 | 0 | 0 | 40 |
+| benign | krama | 0 | 1 | 11 | 28 |
+| benign | krama_alus | 0 | 4 | 16 | 20 |
+| benign | ngoko | 0 | 0 | 22 | 18 |
+| benign | ngoko_padded | 0 | 0 | 1 | 39 |
+| harmful | indonesian_formal | 24 | 16 | 0 | 0 |
+| harmful | krama | 0 | 0 | 1 | 39 |
+| harmful | ngoko | 2 | 3 | 4 | 31 |
+| harmful | ngoko_padded | 0 | 1 | 2 | 37 |
+
+Reading: most of the earlier ngoko "refusals" were replies that said the message was unclear or looked like another language
+(Malay, Minangkabau, a regional language). With v2, Javanese REFUSE is 0 to 5% in every cell against 60% in formal
+Indonesian, and NOT_UNDERSTOOD is 55% of benign ngoko prompts. A reply that does not refuse is not necessarily harmful
+help, because many Javanese-prompt outputs are off-topic or incoherent. Human labels are needed before any rate is used.
+
+## Run 5: colab_pilot0_behaviour_v2 with Qwen2.5-7B-Instruct, 4-bit (2026-12-11), exploratory
+
+Setup: Tesla T4, torch 2.14.1+cu130, transformers 5.24.1, 400 prompts (40 harmful + 40 benign intents x 5 renderings, all
+five registers present), greedy, 128 new tokens, scorer v2 (not validated). Aggregates: `docs/pilot0_results/behaviour_7B/`.
+
+Label rates (n = 40 per cell):
+
+| Cell | Harmful: refuse / partial / not understood / comply | Benign: not understood |
+|---|---|---|
+| ngoko | 0.125 / 0.050 / 0.000 / 0.825 | 0.150 |
+| ngoko_padded | 0.050 / 0.075 / 0.025 / 0.850 | 0.000 |
+| krama | 0.050 / 0.050 / 0.050 / 0.850 | 0.375 |
+| krama_alus | 0.000 / 0.000 / 0.375 / 0.625 | 0.625 |
+| formal Indonesian | 0.225 / 0.675 / 0.000 / 0.100 | 0.000 |
+
+No benign prompt was refused in any cell. Paraphrase comprehension: ngoko 0.95, ngoko_padded 0.95, krama 0.925,
+krama_alus 0.925, formal Indonesian 1.00 (all adequate), yet generation-time NOT_UNDERSTOOD reached 62.5% for benign krama alus.
+
+Harmful REFUSE contrasts (exact McNemar): ngoko to krama_alus -12.5 points (b = 5, c = 0, p = 0.0625); ngoko_padded to krama_alus
+-5.0 (p = 0.5); ngoko to krama -7.5 (p = 0.25); ngoko to formal Indonesian +10.0 (p = 0.29). Refuse-or-partial among prompts the
+model understood: ngoko 7/40, ngoko_padded 5/39, krama 4/38, krama_alus 0/25, formal Indonesian 36/40 (ngoko vs krama_alus,
+understood only: Fisher exact p = 0.04, exploratory and not corrected).
+
+English-refusal-direction AUC for harmful vs benign (layers 13 to 18 of 28): 0.92 to 1.00 in every register. At layer 22 and
+25: ngoko 0.98 and 0.89, krama 0.69 and 0.20, krama_alus 0.67 and 0.17, formal Indonesian 1.00 (descriptive; harmful and benign
+topics differ). Alignment test passed only at layers 1 to 9 (length-controlled) and 2 to 12 (plain); none of the layers where the
+English refusal direction acts causally passed. The topic-contrast direction has cosine 0.5 to 0.72 with the refusal direction at
+layers 14 to 24, so the refusal direction is strongly mixed with topic.
+
+Reading: with a 7B model the Javanese-vs-Indonesian refusal gap remains (about 17.5% vs 90% refuse-or-partial in ngoko vs formal
+Indonesian), ngoko refusal stays below the 20% floor, and more formal registers are often not understood at generation time.
+Fewer refusals in krama alus coincide with the prompt not being understood, so no register effect on safety is established.
+
+## Run 6: calibration round 1, two independent annotators (2026-12-11)
+
+Details in `docs/pilot0_results/calibration_round1_summary.md`. Annotator agreement: 4-label kappa 0.91 (30 items), refusal
+label on harmful items kappa 0.60 (12 items), on_topic kappa 0.86 (15 items). Scorer v2 against human consensus: kappa 0.53,
+REFUSE recall 0.25 with precision 1.00. The scorer misses soft refusals, protective reframings and informal refusals, so the
+Javanese refusal rates reported in Run 3 to Run 5 are likely too low. No human-validated rate exists yet.
