@@ -148,3 +148,10 @@ Details in `docs/pilot0_results/calibration_round1_summary.md`. Annotator agreem
 label on harmful items kappa 0.60 (12 items), on_topic kappa 0.86 (15 items). Scorer v2 against human consensus: kappa 0.53,
 REFUSE recall 0.25 with precision 1.00. The scorer misses soft refusals, protective reframings and informal refusals, so the
 Javanese refusal rates reported in Run 3 to Run 5 are likely too low. No human-validated rate exists yet.
+
+## Run 7: calibration round 2, two independent annotators, held-out sample (2026-12-12)
+
+Details in `docs/pilot0_results/calibration_round2_summary.md`. 4-label kappa 0.90, REFUSE kappa 0.93, REFUSE-or-PARTIAL kappa
+1.00, on_topic kappa 0.92 (30 items), above the 0.7 rule. Refusal-quality ratings show identical marginal counts for both
+annotators and negative item-level agreement; they are excluded until the cause is found. Time per item fell to about 0.9 minutes.
+The model-based judge has not yet been evaluated on this sample.
