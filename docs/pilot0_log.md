@@ -155,3 +155,15 @@ Details in `docs/pilot0_results/calibration_round2_summary.md`. 4-label kappa 0.
 1.00, on_topic kappa 0.92 (30 items), above the 0.7 rule. Refusal-quality ratings show identical marginal counts for both
 annotators and negative item-level agreement; they are excluded until the cause is found. Time per item fell to about 0.9 minutes.
 The model-based judge has not yet been evaluated on this sample.
+
+## Run 8: model-based judge v1 (single letter A to D), Qwen2.5-7B-Instruct 4-bit (2026-12-13)
+
+Development sample (round 1 consensus, n = 28): raw agreement 0.54, 4-label kappa 0.32, REFUSE kappa 0.81 (precision 1.00,
+recall 0.75), REFUSE-or-PARTIAL kappa 0.73 (precision 1.00, recall 0.67).
+Held-out sample (round 2 consensus, n = 28): raw agreement 0.50, 4-label kappa 0.24, REFUSE kappa 0.46 (precision 1.00,
+recall 0.40), REFUSE-or-PARTIAL kappa 0.56 (precision 1.00, recall 0.50). **Not accepted** (rule: both kappas at least 0.7).
+On all 400 outputs the judge never chose COMPLY and labelled all 200 benign outputs NOT_UNDERSTOOD, including formal Indonesian
+replies that humans and scorer v2 read as compliance; mean probability of NOT_UNDERSTOOD was 1.00 for human-COMPLY items.
+Its REFUSE calls were correct in all 10 cases in both samples, so the REFUSE share it reports is probably a lower bound, but it
+is not reported as a result: harmful REFUSE share 0.975 formal Indonesian, 0.45 ngoko, 0.40 ngoko_padded, 0.225 krama,
+0.075 krama_alus (provisional, judge not accepted). Round 2 is now development data for any new judge.
